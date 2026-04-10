@@ -35,7 +35,7 @@ function App() {
     description: '',
   });
 
-  const leadsRef = collection(db, 'leads');
+  const leadsRef = useMemo(() => collection(db, 'leads'), []);
 
   const refreshLeads = async () => {
     setIsRefreshing(true);
@@ -81,7 +81,7 @@ function App() {
     return () => {
       ignore = true;
     };
-  }, []);
+  }, [leadsRef]);
 
   const handleChange = (event) => {
     const { name, value } = event.target;
